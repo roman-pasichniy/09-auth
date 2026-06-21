@@ -1,12 +1,6 @@
-import axios from 'axios';
 import type { Note, NoteTag } from '@/types/note';
-
-const api = axios.create({
-  baseURL: 'https://notehub-public.goit.study/api',
-  headers: {
-    Authorization: `Bearer ${process.env.NEXT_PUBLIC_NOTEHUB_TOKEN}`,
-  },
-});
+import { api } from './api';
+import type { User } from '@/types/user';
 
 export interface FetchNotesResponse {
   notes: Note[];
@@ -44,5 +38,34 @@ export const createNote = async (noteData: createNoteProps): Promise<Note> => {
 
 export const deleteNote = async (id: string): Promise<Note> => {
   const { data } = await api.delete<Note>(`/notes/${id}`);
+  return data;
+};
+
+export const register = async (email: string, password: string) => {
+  const { data } = await api.post<User>('/auth/register', { email, password });
+  return data;
+};
+
+export const login = async (email: string, password: string) => {
+  const { data } = await api.post<User>('/auth/login', { email, password });
+  return data;
+};
+
+export const logout = async () => {
+  await api.post('/auth/logout');
+};
+
+export const checkSession = async (): Promise<{ success: boolean }> => {
+  const { data } = await api.get<{ success: boolean }>('/auth/session');
+  return data;
+};
+
+export const getMe = async () => {
+  const { data } = await api.get<User>('/users/me');
+  return data;
+};
+
+export const updateMe = async (username: string) => {
+  const { data } = await api.patch<User>('/users/me', { username });
   return data;
 };

@@ -1,7 +1,7 @@
 import NotePreview from '@/components/NotePreview/NotePreview';
 import css from './page.module.css';
 import type { Metadata } from 'next';
-import { fetchNoteById } from '@/lib/api';
+import { fetchNoteById } from '@/lib/api/api';
 
 const noteDetailsBaseUrl = 'https://notehub.vercel.app/notes';
 
