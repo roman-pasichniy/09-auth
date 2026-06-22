@@ -2,6 +2,8 @@ import NotePreview from '@/components/NotePreview/NotePreview';
 import css from './page.module.css';
 import type { Metadata } from 'next';
 import { fetchNoteById } from '@/lib/api/serverApi';
+import { HydrationBoundary, dehydrate } from '@tanstack/react-query';
+import { createQueryClient } from '@/lib/queryClient';
 
 const noteDetailsBaseUrl = 'https://notehub.vercel.app/notes';
 
@@ -46,9 +48,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function NoteDetailsPage({ params }: Props) {
   const { id } = await params;
+  
+  // Створюємо QueryClient для серверу
+  const queryClient = createQueryClient();
+
+  // Передзавантажуємо дані нотатки
+  await queryClient.prefetchQuery({
+    queryKey: ['note', id],
+    queryFn: () => fetchNoteById(id),
+  });
+
   return (
-    <main className={css.main}>
-      <NotePreview id={id} />
-    </main>
+    <HydrationBoundary state={dehydrate(queryClient)}>
+      <main className={css.main}>
+        <NotePreview id={id} />
+      </main>
+    </HydrationBoundary>
   );
 }

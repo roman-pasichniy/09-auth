@@ -1,14 +1,25 @@
+'use client';
+
 import { notFound } from 'next/navigation';
-import { fetchNoteById } from '@/lib/api/serverApi';
+import { useQuery } from '@tanstack/react-query';
+import { fetchNoteById } from '@/lib/api/clientApi';
 import css from './NotePreview.module.css';
 
 interface NotePreviewProps {
   id: string;
 }
 
-export default async function NotePreview({ id }: NotePreviewProps) {
-  const note = await fetchNoteById(id);
-  if (!note) {
+export default function NotePreview({ id }: NotePreviewProps) {
+  const { data: note, isLoading, error } = useQuery({
+    queryKey: ['note', id],
+    queryFn: () => fetchNoteById(id),
+  });
+
+  if (isLoading) {
+    return <div>Завантаження...</div>;
+  }
+
+  if (error || !note) {
     notFound();
   }
 

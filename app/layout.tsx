@@ -4,6 +4,7 @@ import TanStackProvider from '@/components/TanStackProvider/TanStackProvider';
 import type { Metadata } from 'next';
 import './globals.css';
 import { Roboto } from 'next/font/google';
+import AuthProvider from '@/components/AuthProvider/AuthProvider';
 
 const roboto = Roboto({
   subsets: ['latin'],
@@ -13,21 +14,20 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
-  title: "NoteHub",
-  description:
-    "NoteHub is a simple and efficient application designed for managing personal notes",
-  icons: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
+  title: 'NoteHub',
+  description: 'NoteHub is a simple and efficient application designed for managing personal notes',
+  icons: 'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg',
   openGraph: {
-    title: "NoteHub",
+    title: 'NoteHub',
     description:
-      "NoteHub is a simple and efficient application designed for managing personal notes",
-    url: "https://08-zustand-orcin-five.vercel.app",
+      'NoteHub is a simple and efficient application designed for managing personal notes',
+    url: 'https://08-zustand-orcin-five.vercel.app',
     images: [
       {
-        url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
+        url: 'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg',
         width: 1200,
         height: 630,
-        alt: "NoteHub",
+        alt: 'NoteHub',
       },
     ],
   },
@@ -44,10 +44,12 @@ export default function RootLayout({
     <html lang="en">
       <body className={roboto.variable}>
         <TanStackProvider>
-          <Header />
-          {children}
-          {modal}
-          <Footer />
+          <AuthProvider>
+            <Header />
+            {children}
+            {modal}
+            <Footer />
+          </AuthProvider>
         </TanStackProvider>
       </body>
     </html>
